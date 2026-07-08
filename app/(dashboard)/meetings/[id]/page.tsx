@@ -18,11 +18,16 @@ export default async function MeetingPage({ params }: { params: { id: string } }
     .eq('user_id', user.id)
     .single()
 
-  if (!meeting) notFound()
+ if (!meeting) notFound()
 
-  const sentimentEmoji = { positive: '😊', neutral: '😐', negative: '😟' }[meeting.sentiment] || '😐'
-  const typeLabel = meeting.meeting_type?.charAt(0).toUpperCase() + meeting.meeting_type?.slice(1)
+const sentimentEmojiMap: Record<string, string> = { 
+  positive: '😊', 
+  neutral: '😐', 
+  negative: '😟' 
+}
+const sentimentEmoji = sentimentEmojiMap[meeting.sentiment] || '😐'
 
+const typeLabel = meeting.meeting_type?.charAt(0).toUpperCase() + meeting.meeting_type?.slice(1)
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
